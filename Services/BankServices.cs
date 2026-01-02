@@ -43,7 +43,7 @@ using BankSystemWithEF.Views;
 
                     context.Staffs.Add(new Staff
                     {
-                        StaffId = Guid.NewGuid().ToString(),
+                        StaffId = username.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy"),
                         StaffUsername = username,
                         StaffPassword = password
                     });
@@ -85,7 +85,7 @@ using BankSystemWithEF.Views;
 
                     context.Accounts.Add(new Account
                     {
-                        AccountId = Guid.NewGuid().ToString(),
+                        AccountId = username.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy"),
                         Username = username,
                         Password = password,
                         Balance = 0,
@@ -188,7 +188,7 @@ using BankSystemWithEF.Views;
 
                     context.Currencies.Add(new Currency
                     {
-                        CurrencyId = Guid.NewGuid().ToString(),
+                        CurrencyId = code.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy"),
                         CurrencyName = code,
                         CurrencyExchangeValue = rate.ToString()
                     });
@@ -226,11 +226,12 @@ using BankSystemWithEF.Views;
                     decimal inr = amount * rate;
 
                     acc.Balance += inr;
-
+                    
+                    string userbankid = acc.BankID.ToString();
 
                     context.Transactions.Add(new Transaction
                     {
-                        TransactionId = Guid.NewGuid().ToString(),
+                        TransactionId = "TXN"+userbankid+ username.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy")+DateTime.Now.ToString("ddMMyyyyHHmmss"),
                         Sender = username,
                         Receiver = "Bank",
                         Amount = inr,
@@ -265,13 +266,13 @@ using BankSystemWithEF.Views;
 
                     acc.Balance -= amount;
 
-
+                    string userbankid = acc.BankID.ToString();
 
                     context.Transactions.Add(new Transaction
                     {
-                        TransactionId = Guid.NewGuid().ToString(),
+                        TransactionId = "TXN" +userbankid+ username.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy") + DateTime.Now.ToString("ddMMyyyyHHmmss"),
                         Sender = username,
-                        Receiver = "Bank",
+                        Receiver = "Self",
                         Amount = amount,
                         Type = "Withdraw"
                     });
@@ -322,6 +323,7 @@ using BankSystemWithEF.Views;
                     decimal fee = amt * chargePercent / 100m;
                     decimal totalDebit = amt + fee;
 
+
                     if (sender.Balance < totalDebit)
                     {
                         cs.InsufficientFunds.Write();
@@ -331,9 +333,14 @@ using BankSystemWithEF.Views;
                     sender.Balance -= totalDebit;
                     receiver.Balance += amt;
 
+                    
+                    string senderbankid = sender.BankID.ToString();
+
+                    string receiverbankid = receiver.BankID.ToString();
+
                     context.Transactions.Add(new Transaction
                     {
-                        TransactionId = "TXN"+s.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy")+ DateTime.Now.ToString("ddMMyyyyHHmmss"),
+                        TransactionId = "TXN"+senderbankid+s.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy")+ DateTime.Now.ToString("ddMMyyyyHHmmss"),
                         Sender = s,
                         Receiver = r,
                         Amount = amt,

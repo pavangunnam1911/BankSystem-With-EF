@@ -74,7 +74,7 @@ namespace BankSystemWithEF.Controllers
 
                 Bank newBank = new Bank(name, country, address, RTGSother, IMPSother)
                 {
-                    BankId = Guid.NewGuid().ToString()
+                    BankId = name.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy")
                 };
 
                 _context.Banks.Add(newBank);
