@@ -1,4 +1,4 @@
-﻿namespace BankSystemWithEF.Views
+﻿namespace BankSystemWithEF.Utilities
 {
     public static class DisplayExtensions
     {

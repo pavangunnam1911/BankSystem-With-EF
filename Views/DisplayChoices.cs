@@ -1,4 +1,6 @@
-﻿namespace BankSystemWithEF.Views
+﻿using BankSystemWithEF.Utilities;
+
+namespace BankSystemWithEF.Views
 {
     public class DisplayChoices
 

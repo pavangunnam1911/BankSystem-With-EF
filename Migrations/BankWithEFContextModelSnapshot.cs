@@ -110,7 +110,8 @@ namespace BankSystemWithEF.Migrations
                     b.Property<string>("StaffId")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("BankId")
+                    b.Property<string>("BankID")
+                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("StaffPassword")
@@ -123,7 +124,7 @@ namespace BankSystemWithEF.Migrations
 
                     b.HasKey("StaffId");
 
-                    b.HasIndex("BankId");
+                    b.HasIndex("BankID");
 
                     b.ToTable("Staffs");
                 });
@@ -176,7 +177,9 @@ namespace BankSystemWithEF.Migrations
                 {
                     b.HasOne("BankSystemWithEF.Models.Bank", null)
                         .WithMany("Staffs")
-                        .HasForeignKey("BankId");
+                        .HasForeignKey("BankID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("BankSystemWithEF.Models.Bank", b =>

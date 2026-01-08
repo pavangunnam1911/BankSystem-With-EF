@@ -17,6 +17,7 @@ namespace BankSystemWithEF.Data
             optionsBuilder.UseSqlServer(
                 "Server=(localdb)\\MSSQLLocalDB;Database=BankWithEFDB;Trusted_Connection=True;MultipleActiveResultSets=true"
             );
+
         }
 
     }

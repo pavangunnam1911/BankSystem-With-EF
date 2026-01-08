@@ -3,6 +3,7 @@ using BankSystemWithEF.Models;
 using BankSystemWithEF.Services;
 using BankSystemWithEF.Utilities;
 using BankSystemWithEF.Views;
+using System.Xml.Linq;
 
 namespace BankSystemWithEF.Controllers
 {
@@ -11,6 +12,8 @@ namespace BankSystemWithEF.Controllers
         private readonly BankWithEFContext _context;
         private readonly DisplayChoices choices = new DisplayChoices();
         private readonly ConstantStrings cs = new ConstantStrings();
+
+        private readonly Choices c = new Choices();
 
         public BankSystemController(BankWithEFContext context)
         {
@@ -29,7 +32,8 @@ namespace BankSystemWithEF.Controllers
                     switch (choice)
                     {
                         case "1":
-                            CreateNewBank();
+                            Bank b = c.BankInputCollect();
+                            CreateNewBank(b);
                             break;
                         case "2":
                             ChooseBank();
@@ -53,30 +57,10 @@ namespace BankSystemWithEF.Controllers
             } while (option == "Y");
         }
 
-        private void CreateNewBank()
+        public void CreateNewBank(Bank newBank)
         {
             try
             {
-                cs.EnterBankName.Write();
-                string name = InputCheck.ValidateBankName();
-
-                cs.EnterBankCountry.Write();
-                string country = InputCheck.ValidateCountry();
-
-                cs.EnterBankAddress.Write();
-                string address = InputCheck.ReadString();
-
-                cs.EnterRTGSother.Write();
-                string RTGSother = InputCheck.ReadRTGSandIMPS();
-
-                cs.EnterIMPSother.Write();
-                string IMPSother = InputCheck.ReadRTGSandIMPS();
-
-                Bank newBank = new Bank(name, country, address, RTGSother, IMPSother)
-                {
-                    BankId = name.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy")
-                };
-
                 _context.Banks.Add(newBank);
                 _context.SaveChanges();
 
@@ -95,8 +79,7 @@ namespace BankSystemWithEF.Controllers
         {
             try
             {
-                cs.EnterBankId.Write();
-                string id = InputCheck.ReadString("");
+                string id = c.BankIdCollect();
 
                 var bank = _context.Banks.FirstOrDefault(b => b.BankId == id);
                 if (bank != null)

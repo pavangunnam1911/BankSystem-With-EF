@@ -14,10 +14,6 @@
         public ICollection<Staff> Staffs { get; set; } = null!;
         public ICollection<Currency> Currencies { get; set; } = null!;
 
-        public Bank()
-        {
-        }
-
         public Bank(string bankName, string bankCountry, string bankAddress, string RTGSOther, string IMPSOther)
         {
             BankName = bankName;
@@ -29,5 +25,9 @@
             SameBankRTGS = 5;
         }
 
+        public Bank() 
+        {
+
+        }
     }
 }

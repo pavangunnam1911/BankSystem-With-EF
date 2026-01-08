@@ -1,8 +1,10 @@
-﻿using BankSystemWithEF.Data;
+﻿using BankSystemWithEF.Controllers;
+using BankSystemWithEF.Data;
 using BankSystemWithEF.Migrations;
 using BankSystemWithEF.Models;
 using BankSystemWithEF.Utilities;
 using BankSystemWithEF.Views;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace BankSystemWithEF.Services
@@ -31,7 +33,9 @@ namespace BankSystemWithEF.Services
             OtherBankRTGS = bank.OtherBankRTGS;
             OtherBankIMPS = bank.OtherBankIMPS;
         }
-        public void CreateStaff(string username, string password)
+
+
+        public void CreateStaff(string bankId,string username, string password)
         {
             try
             {
@@ -45,7 +49,8 @@ namespace BankSystemWithEF.Services
                 {
                     StaffId = username.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy"),
                     StaffUsername = username,
-                    StaffPassword = password
+                    StaffPassword = password,
+                    BankID = bankId
                 });
 
                 context.SaveChanges();
@@ -226,12 +231,12 @@ namespace BankSystemWithEF.Services
                 decimal inr = amount * rate;
 
                 acc.Balance += inr;
-                    
+
                 string userbankid = acc.BankID.ToString();
 
                 context.Transactions.Add(new Transaction
                 {
-                    TransactionId = "TXN"+userbankid+ username.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy")+DateTime.Now.ToString("ddMMyyyyHHmmss"),
+                    TransactionId = "TXN" + userbankid + username.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy") + DateTime.Now.ToString("ddMMyyyyHHmmss"),
                     Sender = username,
                     Receiver = "Bank",
                     Amount = inr,
@@ -270,7 +275,7 @@ namespace BankSystemWithEF.Services
 
                 context.Transactions.Add(new Transaction
                 {
-                    TransactionId = "TXN" +userbankid+ username.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy") + DateTime.Now.ToString("ddMMyyyyHHmmss"),
+                    TransactionId = "TXN" + userbankid + username.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy") + DateTime.Now.ToString("ddMMyyyyHHmmss"),
                     Sender = username,
                     Receiver = "Self",
                     Amount = amount,
@@ -531,4 +536,3 @@ namespace BankSystemWithEF.Services
 
     }
 }
-
