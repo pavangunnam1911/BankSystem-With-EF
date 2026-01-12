@@ -10,13 +10,11 @@ namespace BankSystemWithEF.Controllers
         private readonly BankService _bankService;
         private readonly string _bankId;
 
-        private readonly DisplayChoices _choices = new DisplayChoices();
-
         private readonly ConstantStrings _cs = new ConstantStrings();
 
-        public Actions actions = new Actions();
+        public Choices actions;
 
-        public Choices c = new Choices();
+        public Actions c = new Actions();
 
         public BankUsersController(string bankId, BankWithEFContext context)
         {
@@ -29,137 +27,55 @@ namespace BankSystemWithEF.Controllers
             _bankService = new BankService(bank, context);
         }
 
-        public void DisplayUserChoice()
+        public void CreateStaff(string userName,string password)
         {
-            string option;
-            do
-            {
-                try
-                {
-                    _choices.WelcomeChoice();
-                    string choice = c.ChoicecheckCollect();
-
-                    switch (choice)
-                    {
-                        case "1":
-                            StaffMenu();
-                            break;
-                        case "2":
-                            HolderLogin();
-                            break;
-                        default:
-                            _cs.ValidChoice.Write();
-                            break;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex.Message);
-                }
-
-                _cs.ReturnUserMenu.Write();
-                option = Console.ReadLine().ToUpper();
-
-            } while (option == "Y");
+            _bankService.CreateStaff(_bankId, userName, password);
+            actions.StaffActions(userName);
         }
 
-        private void StaffMenu()
+        public void StaffLogin(string userName,string  password)
         {
-            _choices.loginChoice();
-            string choice = c.ChoiceCollect();
 
-            switch (choice)
+            if (_bankService.ValidateStaff(userName, password))
             {
-                case "1":
-                    CreateStaff();
-                    break;
-                case "2":
-                    StaffLogin();
-                    break;
-                default:
-                    _cs.ValidChoice.Write();
-                    break;
+                actions.StaffActions(userName);
+            }
+            else
+            {
+                _cs.InvalidCredentials.Write();
             }
         }
 
-
-        private void CreateStaff()
+        public void HolderLogin(string userName, string password)
         {
-            string username =c.UsernameChoiceCollect();
-
-            string password = c.PasswordChoiceCollect();
-            _bankService.CreateStaff(_bankId, username, password);
-            actions.StaffActions(username);
-        }
-
-        private void StaffLogin()
-        {
-            string username = c.UsernameChoiceCollect();
-
-            string password = c.PasswordChoiceCollect();
-
-            if (_bankService.ValidateStaff(username, password))
-                actions.StaffActions(username);
+            if (_bankService.ValidateAccountHolder(userName, password))
+                actions.HolderActions(userName);
             else
                 _cs.InvalidCredentials.Write();
         }
 
-        private void HolderLogin()
+        public void CreateHolder(string userName, string password)
         {
-            string username = c.UsernameChoiceCollect();
-
-            string password = c.PasswordChoiceCollect();
-
-            if (_bankService.ValidateAccountHolder(username, password))
-                actions.HolderActions(username);
-            else
-                _cs.InvalidCredentials.Write();
+            _bankService.CreateAccountHolder(_bankId, userName, password);
         }
 
-        
-
-        public void CreateHolder()
+        public void AddCurrency(string code, decimal rate)
         {
-            string username = c.UsernameChoiceCollect();
-
-            string password = c.PasswordChoiceCollect();
-
-            _bankService.CreateAccountHolder(_bankId, username, password);
-        }
-
-        public void AddCurrency()
-        {
-            string code = c.CurrencyCodeChoiceCollect();
-
-            decimal rate = c.CurrencyRateChoiceCollect();
-
             _bankService.AddCurrency(code, rate);
         }
 
-
-        public void Deposit(string user)
+        public void Deposit(string user, string currency, decimal amount)
         {
-            string currency = c.CurrencyCodeChoiceCollect();
-
-            
-            decimal amount = c.CurrencyRateChoiceCollect();
-
             _bankService.Deposit(user, currency, amount);
         }
 
-        public void Withdraw(string user)
+        public void Withdraw(string user, decimal Withdrawamount)
         {
-            decimal amount = c.CurrencyRateChoiceCollect(); ;
-
-            _bankService.Withdraw(user, amount);
+            _bankService.Withdraw(user, Withdrawamount);
         }
 
-        public void Transfer(string user)
-        {
-            string receiver =c.UsernameChoiceCollect();
-
-            decimal amount = c.CurrencyRateChoiceCollect();
-
+        public void Transfer(string user,string receiver,decimal amount)
+        { 
             _bankService.Transfer(user, receiver, amount);
         }
     }

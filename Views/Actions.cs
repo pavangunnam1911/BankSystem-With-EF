@@ -1,9 +1,11 @@
-﻿using BankSystemWithEF.Models;
+﻿using BankSystemWithEF.Controllers;
+using BankSystemWithEF.Models;
+using BankSystemWithEF.Services;
 using BankSystemWithEF.Utilities;
 
 namespace BankSystemWithEF.Views
 {
-    public class Choices
+    public class Actions
     {
 
         public ConstantStrings _cs = new ConstantStrings();
@@ -53,14 +55,8 @@ namespace BankSystemWithEF.Views
         {
             string choice = Console.ReadLine();
             return choice;
-            _choices.loginChoice();
         }
 
-        public string ChoiceCollect()
-        {
-            string choice = Console.ReadLine();
-            return choice;
-        }
 
         public string BankChooseChoiceCollect()
         {
@@ -102,4 +98,5 @@ namespace BankSystemWithEF.Views
 
 
     }
+    
 }

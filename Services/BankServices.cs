@@ -16,6 +16,7 @@ namespace BankSystemWithEF.Services
         BankWithEFContext context = new BankWithEFContext();
 
         ConstantStrings cs = new ConstantStrings();
+
         DisplayChoices choices = new DisplayChoices();
 
         decimal SameBankRTGS;
@@ -66,9 +67,7 @@ namespace BankSystemWithEF.Services
         {
             try
             {
-                return context.Staffs.Any(s =>
-                    s.StaffUsername == username &&
-                    s.StaffPassword == password);
+                return context.Staffs.Any(s => s.StaffUsername == username && s.StaffPassword == password);
             }
             catch
             {
@@ -340,9 +339,11 @@ namespace BankSystemWithEF.Services
 
                 var senderbankid = sender.BankID;
                 var receiverbankid = receiver.BankID;
+                var senderUserId = sender.AccountId;
+                var receiverUserId = receiver.AccountId;
                 var senderTxn = new Transaction
                 {
-                    TransactionId = "TXN" + senderbankid + s.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy") + DateTime.Now.ToString("ddMMyyyyHHmmss"),
+                    TransactionId = "TXN" + senderbankid + senderUserId + DateTime.Now.ToString("ddMMyyyyHHmmss"),
                     Sender = s,
                     Receiver = r,
                     Amount = amt,
@@ -352,7 +353,7 @@ namespace BankSystemWithEF.Services
 
                 var receiverTxn = new Transaction
                 {
-                    TransactionId = "TXN" + receiverbankid + r.Substring(0, 3).ToUpper() + DateTime.Now.ToString("ddMMyyyy") + DateTime.Now.ToString("ddMMyyyyHHmmss"),
+                    TransactionId = "TXN" + receiverbankid + receiverUserId + DateTime.Now.ToString("ddMMyyyyHHmmss"),
                     Sender = s,
                     Receiver = r,
                     Amount = amt,

@@ -4,7 +4,7 @@ namespace BankSystemWithEF.Views
     public class ConstantStrings
     {
 
-        public string BankSystemWelcome = "Bank System";
+        public string BankSystemWelcome = "Welcome to Bank System, please select your choice";
         public string ChooseCorrect = "Please Choose the correct option";
         public string EnterUsername = "Please Enter your Username";
         public string EnterPassword = "Please Enter your password";
@@ -92,7 +92,7 @@ namespace BankSystemWithEF.Views
 
         public string ReturnUserMenu = "Do you want to return to the User main menu? (Y/N)";
         public string ReturnBankMenu = "Do you want to return to the Bank main menu? (Y/N)";
-        public string ContinueMainMenu = "Press Y to return to main menu";
+        public string ContinueMainMenu = "Press Y to return to main menu ";
 
         public string chargeschoice = "Enter the Choice (1-4)";
         public string sameIMPS = "1. Same Bank IMPS";
